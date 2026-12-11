@@ -66,12 +66,12 @@ const STORE='myAutoPlanner.entries.v1', SENT='myAutoPlanner.sent.v1';
 let entries=load(), filter='upcoming';
 function load(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}
 function save(){localStorage.setItem(STORE,JSON.stringify(entries));render()}
-function dt(e){return new Date(e.date+'T'+e.time+':00')}
+function localDate(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day}\nfunction dt(e){return new Date(e.date+'T'+e.time+':00')}
 function money(n){return new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽'}
 function dateLabel(e){return new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'long'}).format(dt(e))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
- const now=new Date(),today=now.toISOString().slice(0,10),week=new Date(now.getTime()+7*86400000);
+ const now=new Date(),today=localDate(now),week=new Date(now.getTime()+7*86400000);
  const future=entries.filter(e=>dt(e)>=now);
  $('todayCount').textContent=entries.filter(e=>e.date===today).length;
  $('upcomingCount').textContent=future.length;
@@ -90,7 +90,7 @@ function reminderLabel(m){return +m>=1440?(m/1440)+' дн':+m>=60?(m/60)+' ч':m
 function openEditor(e){
  $('entryForm').reset();$('entryId').value=e?.id||'';
  $('formTitle').textContent=e?'Изменить запись':'Новая запись';
- const d=new Date();$('date').value=e?.date||d.toISOString().slice(0,10);$('time').value=e?.time||'10:00';
+ const d=new Date();$('date').value=e?.date||localDate(d);$('time').value=e?.time||'10:00';
  for(const k of ['client','phone','car','plate','work','cost'])$(k).value=e?.[k]??'';
  $('duration').value=['30','60','90','120','180','240'].includes(String(e?.duration??60))?String(e?.duration??60):'custom';
  $('customDuration').value=$('duration').value==='custom'?(e?.duration||''):'';
