@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Личный органайзер записей автосервиса">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>My Auto Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2d;--panel2:#1a253a;--line:#29364d;--muted:#91a0b8;--text:#f4f7fc;--accent:#65d6ad;--accent2:#35b98c;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#1d3850 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#79e5c1,#239d79);display:grid;place-items:center;color:#071b16;font-size:23px;font-weight:900}.brand h1{font-size:20px;letter-spacing:-.5px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+button{border:0;cursor:pointer;font:inherit}.primary{background:var(--accent);color:#082019;font-weight:750;border-radius:13px;padding:12px 16px;box-shadow:0 6px 20px #65d6ad20}.primary:active{transform:scale(.98)}.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:9px 12px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.stat{background:#121b2bdb;border:1px solid var(--line);border-radius:16px;padding:14px}.stat strong{font-size:23px;display:block;letter-spacing:-1px}.stat span{color:var(--muted);font-size:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}.toolbar h2{font-size:17px;margin:0}.filters{display:flex;gap:6px}.filter{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px}.filter.active{background:#203c39;color:var(--accent);border-color:#326b5c}
+.list{display:grid;gap:10px}.item{background:linear-gradient(135deg,#172238,#121a2a);border:1px solid var(--line);border-radius:17px;padding:15px}.item-top{display:flex;justify-content:space-between;gap:10px}.when{color:var(--accent);font-weight:750;font-size:13px}.client{font-size:17px;font-weight:750;margin:4px 0}.car{color:#c1cde0;font-size:13px}.work{color:var(--muted);font-size:13px;margin:10px 0 12px;white-space:pre-wrap}.meta{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;color:#c3d0e2;background:#202d42;border-radius:8px;padding:5px 8px}.actions{display:flex;gap:7px}.actions button{background:#202d42;color:#dce7f7;border-radius:9px;padding:7px 9px;font-size:12px}.actions .del{color:#ff9b9b}.empty{padding:42px 18px;text-align:center;border:1px dashed #35445c;border-radius:18px;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
+.notice{border:1px solid #31534d;background:#112923;color:#b9efdc;border-radius:13px;padding:11px 13px;font-size:12px;margin:14px 0 18px;display:flex;justify-content:space-between;gap:10px;align-items:center}.notice button{white-space:nowrap}
+dialog{width:min(560px,calc(100% - 24px));max-height:90vh;overflow:auto;background:#111a2b;color:var(--text);border:1px solid #34435b;border-radius:20px;padding:0;box-shadow:0 24px 80px #0009}dialog::backdrop{background:#050914c9;backdrop-filter:blur(4px)}.formhead{padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#111a2b;z-index:2;border-bottom:1px solid var(--line)}.formhead h2{font-size:18px;margin:0}.formbody{padding:16px 18px 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#aab8cd}.field input,.field textarea,.field select{width:100%;background:#0b1322;color:var(--text);border:1px solid #34435b;border-radius:11px;padding:12px;font:inherit;min-width:0}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #65d6ad55;border-color:var(--accent)}.formbuttons{display:flex;gap:9px;margin-top:18px}.formbuttons button{flex:1}.hint{font-size:11px;color:var(--muted);margin:14px 0 0}.footer{color:#66758d;font-size:11px;text-align:center;margin-top:24px}
+@media(max-width:520px){.wrap{padding-left:13px;padding-right:13px}.brand h1{font-size:18px}.primary{padding:11px 13px}.summary{gap:7px}.stat{padding:11px}.stat strong{font-size:20px}.toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%}.filter{flex:1}.grid{grid-template-columns:1fr 1fr}.item{padding:13px}.actions button{padding:7px}.notice{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">A</div><div><h1>My Auto Planner</h1><p>Твой личный журнал записей</p></div></div>
+ <button class="primary" id="addBtn">＋ Запись</button>
+</header>
+<div class="summary">
+ <div class="stat"><strong id="todayCount">0</strong><span>Сегодня</span></div>
+ <div class="stat"><strong id="upcomingCount">0</strong><span>Предстоящие</span></div>
+ <div class="stat"><strong id="monthTotal">0 ₽</strong><span>На эту неделю</span></div>
+</div>
+<div class="notice"><span id="notifyText">Включи уведомления, чтобы получать напоминания, пока приложение открыто.</span><button class="ghost" id="notifyBtn">Включить</button></div>
+<div class="toolbar"><h2>Мои записи</h2><div class="filters"><button class="filter active" data-filter="upcoming">Предстоящие</button><button class="filter" data-filter="all">Все</button><button class="filter" data-filter="past">Прошедшие</button></div></div>
+<div class="list" id="list"></div>
+<div class="footer">Данные хранятся локально в этом браузере на этом устройстве.</div>
+</div>
+<dialog id="editor">
+ <div class="formhead"><h2 id="formTitle">Новая запись</h2><button class="ghost" id="closeBtn" type="button">✕</button></div>
+ <form id="entryForm" class="formbody">
+  <input type="hidden" id="entryId">
+  <div class="grid">
+   <div class="field"><label for="date">Дата *</label><input id="date" type="date" required></div>
+   <div class="field"><label for="time">Время *</label><input id="time" type="time" required></div>
+   <div class="field"><label for="client">Имя клиента *</label><input id="client" required placeholder="Например, Алексей"></div>
+   <div class="field"><label for="phone">Телефон</label><input id="phone" type="tel" placeholder="+7 900 000-00-00"></div>
+   <div class="field"><label for="car">Автомобиль</label><input id="car" placeholder="Skoda Octavia A7"></div>
+   <div class="field"><label for="plate">Госномер</label><input id="plate" placeholder="А000АА 777"></div>
+   <div class="field full"><label for="work">Что нужно сделать</label><textarea id="work" placeholder="Диагностика, кодирование, ремонт..."></textarea></div>
+   <div class="field"><label for="duration">Длительность</label><select id="duration"><option value="30">30 минут</option><option value="60" selected>1 час</option><option value="90">1 ч 30 мин</option><option value="120">2 часа</option><option value="180">3 часа</option><option value="240">4 часа</option><option value="custom">Другое</option></select></div>
+   <div class="field"><label for="customDuration">Другое, минут</label><input id="customDuration" type="number" min="1" placeholder="Например, 150"></div>
+   <div class="field"><label for="cost">Стоимость, ₽</label><input id="cost" type="number" min="0" step="100" placeholder="0"></div>
+   <div class="field"><label for="reminder">Напомнить за</label><select id="reminder"><option value="0">Не напоминать</option><option value="15">15 минут</option><option value="30" selected>30 минут</option><option value="60">1 час</option><option value="180">3 часа</option><option value="720">12 часов</option><option value="1440">1 сутки</option><option value="2880">2 суток</option><option value="custom">Своё время</option></select></div>
+   <div class="field full" id="customReminderWrap" hidden><label for="customReminder">Своё напоминание, минут до записи</label><input id="customReminder" type="number" min="1" placeholder="Например, 45"></div>
+  </div>
+  <div class="formbuttons"><button class="ghost" type="button" id="cancelBtn">Отмена</button><button class="primary" type="submit">Сохранить запись</button></div>
+  <p class="hint">Напоминания срабатывают, когда приложение открыто. Для надёжных уведомлений в фоне понадобится отдельная серверная настройка push.</p>
+ </form>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const STORE='myAutoPlanner.entries.v1', SENT='myAutoPlanner.sent.v1';
+let entries=load(), filter='upcoming';
+function load(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}
+function save(){localStorage.setItem(STORE,JSON.stringify(entries));render()}
+function dt(e){return new Date(e.date+'T'+e.time+':00')}
+function money(n){return new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽'}
+function dateLabel(e){return new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'long'}).format(dt(e))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const now=new Date(),today=now.toISOString().slice(0,10),week=new Date(now.getTime()+7*86400000);
+ const future=entries.filter(e=>dt(e)>=now);
+ $('todayCount').textContent=entries.filter(e=>e.date===today).length;
+ $('upcomingCount').textContent=future.length;
+ $('monthTotal').textContent=money(future.filter(e=>dt(e)<=week).reduce((s,e)=>s+(+e.cost||0),0));
+ const arr=[...entries].sort((a,b)=>dt(a)-dt(b)).filter(e=>filter==='all'||(filter==='past'?dt(e)<now:dt(e)>=now));
+ if(!arr.length){$('list').innerHTML='<div class="empty"><b>Пока записей нет</b>Добавь первую запись, чтобы ничего не забыть.</div>';return}
+ $('list').innerHTML=arr.map(e=>`<article class="item">
+ <div class="item-top"><div><div class="when">${dateLabel(e)} · ${esc(e.time)}</div><div class="client">${esc(e.client)}</div><div class="car">${esc([e.car,e.plate].filter(Boolean).join(' · ')||'Автомобиль не указан')}</div></div>
+ <div class="actions"><button data-edit="${e.id}">Изменить</button><button class="del" data-del="${e.id}">✕</button></div></div>
+ ${e.work?'<div class="work">'+esc(e.work)+'</div>':''}
+ <div class="meta"><span class="tag">⏱ ${durationLabel(e.duration)}</span><span class="tag">₽ ${money(e.cost)}</span>${e.phone?'<span class="tag">☎ '+esc(e.phone)+'</span>':''}${e.reminder?'<span class="tag">🔔 за '+reminderLabel(e.reminder)+'</span>':''}</div>
+ </article>`).join('');
+}
+function durationLabel(m){m=+m||60;return m>=60?Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':''):m+' мин'}
+function reminderLabel(m){return +m>=1440?(m/1440)+' дн':+m>=60?(m/60)+' ч':m+' мин'}
+function openEditor(e){
+ $('entryForm').reset();$('entryId').value=e?.id||'';
+ $('formTitle').textContent=e?'Изменить запись':'Новая запись';
+ const d=new Date();$('date').value=e?.date||d.toISOString().slice(0,10);$('time').value=e?.time||'10:00';
+ for(const k of ['client','phone','car','plate','work','cost'])$(k).value=e?.[k]??'';
+ $('duration').value=['30','60','90','120','180','240'].includes(String(e?.duration??60))?String(e?.duration??60):'custom';
+ $('customDuration').value=$('duration').value==='custom'?(e?.duration||''):'';
+ const rem=String(e?.reminder??30);$('reminder').value=['0','15','30','60','180','720','1440','2880'].includes(rem)?rem:'custom';
+ $('customReminder').value=$('reminder').value==='custom'?rem:'';
+ $('customReminderWrap').hidden=$('reminder').value!=='custom';
+ $('editor').showModal();
+}
+$('addBtn').onclick=()=>openEditor();$('closeBtn').onclick=$('cancelBtn').onclick=()=>$('editor').close();
+$('reminder').onchange=()=>$('customReminderWrap').hidden=$('reminder').value!=='custom';
+$('entryForm').onsubmit=ev=>{
+ ev.preventDefault();
+ const id=$('entryId').value||String(Date.now());
+ const duration=$('duration').value==='custom'?+$('customDuration').value:+$('duration').value;
+ const reminder=$('reminder').value==='custom'?+$('customReminder').value:+$('reminder').value;
+ if(!duration||duration<1){alert('Укажи длительность работы.');return}
+ if($('reminder').value==='custom'&&(!reminder||reminder<1)){alert('Укажи время напоминания.');return}
+ const item={id,date:$('date').value,time:$('time').value,client:$('client').value.trim(),phone:$('phone').value.trim(),car:$('car').value.trim(),plate:$('plate').value.trim(),work:$('work').value.trim(),duration,cost:+$('cost').value||0,reminder};
+ const idx=entries.findIndex(x=>x.id===id);if(idx>=0)entries[idx]=item;else entries.push(item);
+ save();$('editor').close();
+};
+$('list').onclick=ev=>{
+ const edit=ev.target.closest('[data-edit]'),del=ev.target.closest('[data-del]');
+ if(edit){const e=entries.find(x=>x.id===edit.dataset.edit);if(e)openEditor(e)}
+ if(del){const e=entries.find(x=>x.id===del.dataset.del);if(e&&confirm('Удалить запись клиента '+e.client+'?')){entries=entries.filter(x=>x.id!==e.id);save()}}
+};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('notifyBtn').onclick=async()=>{
+ if(!('Notification'in window)){alert('Этот браузер не поддерживает уведомления. На iPhone сначала добавь сайт на экран «Домой».');return}
+ const p=await Notification.requestPermission();updateNotify();
+ if(p==='granted')checkReminders();
+};
+function updateNotify(){
+ const ok='Notification'in window&&Notification.permission==='granted';
+ $('notifyText').textContent=ok?'Уведомления разрешены. Напоминания проверяются, пока приложение открыто.':'Разреши уведомления для напоминаний, пока приложение открыто.';
+ $('notifyBtn').textContent=ok?'Разрешено':'Включить';
+}
+function checkReminders(){
+ if(!('Notification'in window)||Notification.permission!=='granted')return;
+ const now=Date.now();let sent={};try{sent=JSON.parse(localStorage.getItem(SENT)||'{}')}catch{}
+ for(const e of entries){if(!e.reminder)continue;const at=dt(e).getTime()-e.reminder*60000,key=e.id+':'+e.date+':'+e.time;
+ if(now>=at&&now<dt(e).getTime()&& !sent[key]){
+  new Notification('Скоро запись: '+e.client,{body:(e.car||'Автомобиль не указан')+' · '+e.time+(e.work?' · '+e.work:''),icon:'./icon.svg',tag:key});
+  sent[key]=now;
+ }}
+ localStorage.setItem(SENT,JSON.stringify(sent));
+}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+updateNotify();render();checkReminders();setInterval(checkReminders,30000);
+</script>
+</body></html>
